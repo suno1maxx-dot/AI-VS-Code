@@ -1,0 +1,216 @@
+{
+  "name": "fivem-architect-ai",
+  "displayName": "FiveM Architect AI",
+  "description": "AI-powered development studio for FiveM RP servers — multi-model orchestration, project analysis, resource generation, debugging, optimization and security auditing.",
+  "version": "0.1.0",
+  "publisher": "fivem-architect",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=18"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "fivem",
+    "lua",
+    "esx",
+    "qbcore",
+    "qbox",
+    "ai",
+    "copilot"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/fxmanifest.lua",
+    "workspaceContains:**/__resource.lua",
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "fivem-architect",
+          "title": "FiveM Architect AI",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "fivem-architect": [
+        {
+          "type": "webview",
+          "id": "fivemArchitect.sidebar",
+          "name": "Studio"
+        },
+        {
+          "id": "fivemArchitect.projectMap",
+          "name": "Project Map"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "fivemArchitect.openStudio",
+        "title": "FiveM Architect: Open Studio"
+      },
+      {
+        "command": "fivemArchitect.analyzeProject",
+        "title": "FiveM Architect: Analyze Project"
+      },
+      {
+        "command": "fivemArchitect.createResource",
+        "title": "FiveM Architect: Create FiveM Resource"
+      },
+      {
+        "command": "fivemArchitect.auditSecurity",
+        "title": "FiveM Architect: Run Security Audit"
+      },
+      {
+        "command": "fivemArchitect.analyzePerformance",
+        "title": "FiveM Architect: Analyze Performance"
+      },
+      {
+        "command": "fivemArchitect.watchLogs",
+        "title": "FiveM Architect: Watch FXServer Logs"
+      },
+      {
+        "command": "fivemArchitect.askAI",
+        "title": "FiveM Architect: Ask AI"
+      },
+      {
+        "command": "fivemArchitect.setApiKey",
+        "title": "FiveM Architect: Set Provider API Key"
+      },
+      {
+        "command": "fivemArchitect.testProvider",
+        "title": "FiveM Architect: Test Provider Connection"
+      },
+      {
+        "command": "fivemArchitect.startMcpServer",
+        "title": "FiveM Architect: Start MCP Server"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "fivemArchitect.askAI",
+          "when": "editorHasSelection",
+          "group": "fivemArchitect@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "FiveM Architect AI",
+      "properties": {
+        "fivemArchitect.orchestration.mode": {
+          "type": "string",
+          "enum": [
+            "single",
+            "multi",
+            "auto-router",
+            "expert-team",
+            "debate",
+            "code-review"
+          ],
+          "default": "auto-router",
+          "description": "AI orchestration mode used for requests."
+        },
+        "fivemArchitect.orchestration.autonomyLevel": {
+          "type": "string",
+          "enum": [
+            "ask-everything",
+            "ask-writes",
+            "autonomous"
+          ],
+          "default": "ask-writes",
+          "description": "How much the AI can do without asking for confirmation."
+        },
+        "fivemArchitect.providers": {
+          "type": "object",
+          "default": {},
+          "description": "Per-provider configuration (enabled, priority, models, baseUrl). API keys are stored in VS Code Secret Storage, never here.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "priority": {
+                "type": "number"
+              },
+              "baseUrl": {
+                "type": "string"
+              },
+              "models": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "fivemArchitect.fivem.preferredFramework": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "esx",
+            "qbcore",
+            "qbox",
+            "chimera",
+            "custom"
+          ],
+          "default": "auto",
+          "description": "Framework used by generators when detection is ambiguous."
+        },
+        "fivemArchitect.generation.style": {
+          "type": "string",
+          "enum": [
+            "production",
+            "commented",
+            "minimal"
+          ],
+          "default": "production",
+          "description": "Code generation style."
+        },
+        "fivemArchitect.logs.serverPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the FXServer console log file to watch."
+        },
+        "fivemArchitect.mcp.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow the bundled MCP server to be started."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs && npm run build:css",
+    "build:css": "tailwindcss -i src/webview/styles/global.css -o dist/webview.css --minify",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.webview.json",
+    "package": "npm run typecheck && npm run build",
+    "test": "node --test dist-test"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.21.5",
+    "tailwindcss": "^3.4.10",
+    "typescript": "^5.5.4"
+  }
+}

@@ -1,0 +1,162 @@
+import { ProviderDescriptor } from '../../core/aiTypes';
+
+/**
+ * Catalog of every supported provider. Most cloud providers speak the
+ * OpenAI chat-completions protocol, which lets a single client cover
+ * OpenRouter, Groq, DeepSeek, Mistral, Together, Fireworks, xAI, Z.ai,
+ * Azure and the local runtimes.
+ */
+export const PROVIDER_CATALOG: ProviderDescriptor[] = [
+  {
+    id: 'openai',
+    label: 'OpenAI',
+    protocol: 'openai',
+    defaultBaseUrl: 'https://api.openai.com/v1',
+    requiresApiKey: true,
+    suggestedModels: ['gpt-4o', 'gpt-4o-mini', 'o3-mini'],
+  },
+  {
+    id: 'anthropic',
+    label: 'Anthropic Claude',
+    protocol: 'anthropic',
+    defaultBaseUrl: 'https://api.anthropic.com',
+    requiresApiKey: true,
+    suggestedModels: ['claude-sonnet-5', 'claude-opus-4-8', 'claude-haiku-4-5-20251001'],
+  },
+  {
+    id: 'openrouter',
+    label: 'OpenRouter',
+    protocol: 'openai',
+    defaultBaseUrl: 'https://openrouter.ai/api/v1',
+    requiresApiKey: true,
+    suggestedModels: ['anthropic/claude-sonnet-4', 'deepseek/deepseek-chat', 'qwen/qwen-2.5-coder-32b-instruct'],
+  },
+  {
+    id: 'gemini',
+    label: 'Google Gemini',
+    protocol: 'gemini',
+    defaultBaseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+    requiresApiKey: true,
+    suggestedModels: ['gemini-2.0-flash', 'gemini-1.5-pro'],
+  },
+  {
+    id: 'xai',
+    label: 'xAI Grok',
+    protocol: 'openai',
+    defaultBaseUrl: 'https://api.x.ai/v1',
+    requiresApiKey: true,
+    suggestedModels: ['grok-2-latest'],
+  },
+  {
+    id: 'deepseek',
+    label: 'DeepSeek',
+    protocol: 'openai',
+    defaultBaseUrl: 'https://api.deepseek.com/v1',
+    requiresApiKey: true,
+    suggestedModels: ['deepseek-chat', 'deepseek-reasoner'],
+  },
+  {
+    id: 'zai',
+    label: 'Z.ai (GLM)',
+    protocol: 'openai',
+    defaultBaseUrl: 'https://api.z.ai/api/paas/v4',
+    requiresApiKey: true,
+    suggestedModels: ['glm-4.5', 'glm-4.5-air'],
+  },
+  {
+    id: 'mistral',
+    label: 'Mistral AI',
+    protocol: 'openai',
+    defaultBaseUrl: 'https://api.mistral.ai/v1',
+    requiresApiKey: true,
+    suggestedModels: ['mistral-large-latest', 'codestral-latest'],
+  },
+  {
+    id: 'cohere',
+    label: 'Cohere',
+    protocol: 'cohere',
+    defaultBaseUrl: 'https://api.cohere.com/v2',
+    requiresApiKey: true,
+    suggestedModels: ['command-r-plus', 'command-r'],
+  },
+  {
+    id: 'together',
+    label: 'Together AI',
+    protocol: 'openai',
+    defaultBaseUrl: 'https://api.together.xyz/v1',
+    requiresApiKey: true,
+    suggestedModels: ['meta-llama/Llama-3.3-70B-Instruct-Turbo', 'Qwen/Qwen2.5-Coder-32B-Instruct'],
+  },
+  {
+    id: 'fireworks',
+    label: 'Fireworks AI',
+    protocol: 'openai',
+    defaultBaseUrl: 'https://api.fireworks.ai/inference/v1',
+    requiresApiKey: true,
+    suggestedModels: ['accounts/fireworks/models/llama-v3p3-70b-instruct'],
+  },
+  {
+    id: 'groq',
+    label: 'Groq',
+    protocol: 'openai',
+    defaultBaseUrl: 'https://api.groq.com/openai/v1',
+    requiresApiKey: true,
+    suggestedModels: ['llama-3.3-70b-versatile', 'qwen-2.5-coder-32b'],
+  },
+  {
+    id: 'azure-openai',
+    label: 'Azure OpenAI',
+    protocol: 'openai',
+    defaultBaseUrl: '',
+    requiresApiKey: true,
+    suggestedModels: ['gpt-4o'],
+  },
+  {
+    id: 'aws-bedrock',
+    label: 'AWS Bedrock',
+    protocol: 'bedrock',
+    defaultBaseUrl: 'https://bedrock-runtime.us-east-1.amazonaws.com',
+    requiresApiKey: true,
+    suggestedModels: ['anthropic.claude-sonnet-4-20250514-v1:0'],
+  },
+  {
+    id: 'ollama',
+    label: 'Ollama',
+    protocol: 'openai',
+    defaultBaseUrl: 'http://localhost:11434/v1',
+    requiresApiKey: false,
+    suggestedModels: ['qwen2.5-coder:14b', 'llama3.1:8b'],
+    local: true,
+  },
+  {
+    id: 'lmstudio',
+    label: 'LM Studio',
+    protocol: 'openai',
+    defaultBaseUrl: 'http://localhost:1234/v1',
+    requiresApiKey: false,
+    suggestedModels: ['local-model'],
+    local: true,
+  },
+  {
+    id: 'vllm',
+    label: 'vLLM',
+    protocol: 'openai',
+    defaultBaseUrl: 'http://localhost:8000/v1',
+    requiresApiKey: false,
+    suggestedModels: ['served-model'],
+    local: true,
+  },
+  {
+    id: 'localai',
+    label: 'LocalAI',
+    protocol: 'openai',
+    defaultBaseUrl: 'http://localhost:8080/v1',
+    requiresApiKey: false,
+    suggestedModels: ['gpt-4'],
+    local: true,
+  },
+];
+
+export function getDescriptor(id: string): ProviderDescriptor | undefined {
+  return PROVIDER_CATALOG.find((p) => p.id === id);
+}
